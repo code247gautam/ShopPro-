@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Premium E-Commerce Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-shopping-bag"></i>
+                <span>ShopHub</span>
+            </div>
+            
+            <div class="navbar-search">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search products..."
+                        aria-label="Search products"
+                    >
+                </div>
+            </div>
+            
+            <div class="navbar-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="nav-icon cart-icon" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </a>
+                <button class="nav-icon wishlist-icon" id="wishlistToggle" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlistBadge">0</span>
+                </button>
+
+                <div class="user-menu">
+                    <button class="nav-icon user-icon" id="userMenuBtn" aria-label="User menu">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <div class="user-name" id="userName"></div>
+                            <div class="user-email" id="userEmail"></div>
+                            <hr>
+                        </div>
+                        <a href="auth.html" id="authLink" class="dropdown-item">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </a>
+                        <a href="#" id="logoutLink" class="dropdown-item" style="display: none;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Moving Banner) -->
+    <section class="hero">
+        <div class="carousel">
+            <div class="carousel-container">
+                <!-- BANNER 1: UPDATE YOUR CUSTOM BANNER HERE -->
+                <!-- Replace 'assets/banners/banner1.jpg' with your banner image path -->
+                <!-- Recommended size: 1200px × 400px -->
+                <div class="carousel-slide active">
+                    <img src="assets/banners/banner1.jpg" alt="Summer Collection" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&h=400&fit=crop'">
+                </div>
+
+                <!-- BANNER 2: UPDATE YOUR CUSTOM BANNER HERE -->
+                <!-- Replace 'assets/banners/banner2.jpg' with your banner image path -->
+                <!-- Recommended size: 1200px × 400px -->
+                <div class="carousel-slide">
+                    <img src="assets/banners/banner2.jpg" alt="Electronics" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&h=400&fit=crop'">
+                </div>
+
+                <!-- BANNER 3: UPDATE YOUR CUSTOM BANNER HERE -->
+                <!-- Replace 'assets/banners/banner3.jpg' with your banner image path -->
+                <!-- Recommended size: 1200px × 400px -->
+                <div class="carousel-slide">
+                    <img src="assets/banners/banner3.jpg" alt="Fashion" onerror="this.src='https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=1200&h=400&fit=crop'">
+                </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <button class="carousel-control prev" id="prevSlide" aria-label="Previous slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-control next" id="nextSlide" aria-label="Next slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators">
+                <button class="indicator active" data-slide="0" aria-label="Slide 1"></button>
+                <button class="indicator" data-slide="1" aria-label="Slide 2"></button>
+                <button class="indicator" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Showcase Section (Flipkart Style) -->
+    <section class="category-showcase">
+        <div class="container">
+            <div class="categories-scroll" id="categoriesScroll">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div class="filters-header">
+                    <h3>Filters</h3>
+                    <button class="close-filters" id="closeFilters" aria-label="Close filters">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <div class="filter-options" id="categoryFilter">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <div class="price-range-wrapper">
+                        <input 
+                            type="range" 
+                            id="priceRange" 
+                            class="price-slider" 
+                            min="0" 
+                            max="100000" 
+                            value="100000"
+                            aria-label="Price range"
+                        >
+                        <div class="price-display">
+                            <span id="priceDisplay">₹0 - ₹100000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h4>Rating</h4>
+                    <div class="filter-options" id="ratingFilter">
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="3" class="rating-checkbox">
+                            <span>3+ Stars</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="4" class="rating-checkbox">
+                            <span>4+ Stars</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="5" class="rating-checkbox">
+                            <span>5 Stars</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Active Filters -->
+                <div class="active-filters" id="activeFilters" style="display: none;">
+                    <h4>Active Filters</h4>
+                    <div class="filter-tags" id="filterTags"></div>
+                    <button class="btn btn-secondary btn-small" id="clearFilters">Clear All</button>
+                </div>
+            </aside>
+
+            <!-- Products Section -->
+            <main class="products-section">
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <button class="filter-toggle" id="filterToggle" aria-label="Toggle filters">
+                        <i class="fas fa-filter"></i>
+                        <span>Filters</span>
+                    </button>
+
+                    <div class="sort-wrapper">
+                        <label for="sortSelect">Sort by:</label>
+                        <select id="sortSelect" class="sort-select" aria-label="Sort products">
+                            <option value="">Relevance</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name-asc">Name: A to Z</option>
+                            <option value="rating">Rating: High to Low</option>
+                        </select>
+                    </div>
+
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" aria-label="Grid view">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" aria-label="List view">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Skeleton loaders -->
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No products found</h3>
+                    <p>Try adjusting your filters or search terms</p>
+                    <button class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Populated by JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/products-data.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/user-menu.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
